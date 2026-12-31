@@ -19,8 +19,9 @@ RetroMusic_FILES = \
     Source/PlaylistViewController.m
 
 RetroMusic_FRAMEWORKS = UIKit Foundation AVFoundation
-RetroMusic_CFLAGS = -fobjc-arc
+RetroMusic_CFLAGS = -fobjc-arc -Wno-error=deprecated-module-dot-map
 RetroMusic_INFOPLIST = Info.plist
 
 include $(THEOS_MAKE_PATH)/application.mk
+
 
