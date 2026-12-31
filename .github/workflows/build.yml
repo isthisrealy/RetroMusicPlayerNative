@@ -1,4 +1,4 @@
-﻿name: Build Retro Music IPA
+name: Build Retro Music IPA
 
 on:
   push:
@@ -36,7 +36,7 @@ jobs:
       - name: Build IPA
         run: |
           xcodebuild -version
-          make clean package FINALPACKAGE=1
+          make clean package FINALPACKAGE=1 PACKAGE_FORMAT=ipa
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
@@ -44,4 +44,5 @@ jobs:
           name: Retro-Music-IPA
           path: packages/*.ipa
           if-no-files-found: error
+
 
