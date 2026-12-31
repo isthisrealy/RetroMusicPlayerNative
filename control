@@ -1,0 +1,7 @@
+Package: com.retromusic.player
+Version: 1.0
+Name: Retro Music
+Architecture: iphoneos-arm
+Description: Offline music player for iOS.
+Author: Retro Music
+Maintainer: Retro Music
