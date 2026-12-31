@@ -1,4 +1,5 @@
 ﻿TARGET := iphone:clang:9.3:9.0
+SDKVERSION = 9.3
 ARCHS := armv7
 PACKAGE_FORMAT := ipa
 
@@ -23,6 +24,7 @@ RetroMusic_CFLAGS = -fobjc-arc -Wno-error=deprecated-module-dot-map
 RetroMusic_RESOURCE_FILES = Info.plist
 
 include $(THEOS_MAKE_PATH)/application.mk
+
 
 
 
