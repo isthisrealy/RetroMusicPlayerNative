@@ -1,4 +1,4 @@
-TARGET := iphone:clang:14.5:9.0
+TARGET := iphone:clang:9.3:9.0
 ARCHS := armv7
 PACKAGE_FORMAT := ipa
 
@@ -23,3 +23,4 @@ RetroMusic_CFLAGS = -fobjc-arc
 RetroMusic_INFOPLIST = Info.plist
 
 include $(THEOS_MAKE_PATH)/application.mk
+
