@@ -1,4 +1,4 @@
-name: Build Retro Music IPA
+﻿name: Build Retro Music IPA
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-26-intel
+    runs-on: macos-26
 
     env:
       THEOS: ${{ github.workspace }}/theos
@@ -44,5 +44,6 @@ jobs:
           name: Retro-Music-IPA
           path: packages/*.ipa
           if-no-files-found: error
+
 
 
