@@ -1,0 +1,46 @@
+﻿name: Build Retro Music IPA
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+
+    env:
+      THEOS: ${{ github.workspace }}/theos
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          brew install ldid
+
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git "$THEOS"
+
+      - name: Install iOS 9.3 SDK
+        run: |
+          mkdir -p "$THEOS/sdks"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git "$RUNNER_TEMP/theos-sdks"
+          git -C "$RUNNER_TEMP/theos-sdks" sparse-checkout set iPhoneOS9.3.sdk
+          cp -R "$RUNNER_TEMP/theos-sdks/iPhoneOS9.3.sdk" "$THEOS/sdks/"
+
+      - name: Build IPA
+        run: |
+          xcodebuild -version
+          make clean package FINALPACKAGE=1
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Retro-Music-IPA
+          path: packages/*.ipa
+          if-no-files-found: error
