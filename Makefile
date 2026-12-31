@@ -1,5 +1,6 @@
-﻿TARGET := iphone:clang:latest:9.0
+TARGET := iphone:clang:14.5:9.0
 ARCHS := armv7
+PACKAGE_FORMAT := ipa
 
 include $(THEOS)/makefiles/common.mk
 
@@ -18,7 +19,7 @@ RetroMusic_FILES = \
     Source/PlaylistViewController.m
 
 RetroMusic_FRAMEWORKS = UIKit Foundation AVFoundation
-
 RetroMusic_CFLAGS = -fobjc-arc
+RetroMusic_INFOPLIST = Info.plist
 
 include $(THEOS_MAKE_PATH)/application.mk
