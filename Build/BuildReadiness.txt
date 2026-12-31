@@ -1,0 +1,17 @@
+Retro Music - Build Readiness
+
+Target device: iPad mini 1
+Target architecture: ARMv7 (32-bit)
+Target iOS: 9.3.6
+Minimum iOS: 9.0
+Bundle ID: com.retromusic.player
+
+Capabilities:
+- Background audio
+- iTunes File Sharing
+- iPad support
+- Local music playback
+
+Build status:
+Source preparation in progress.
+A compatible Apple toolchain is still required.

@@ -1,0 +1,18 @@
+﻿{
+    "name": "Retro Music",
+    "bundleIdentifier": "com.retromusic.player",
+    "version": "1.0",
+    "minimumOSVersion": "9.0",
+    "targetDevice": "iPad mini 1",
+    "architecture": "armv7",
+    "language": "Objective-C",
+    "frameworks": [
+        "UIKit",
+        "Foundation",
+        "AVFoundation"
+    ],
+    "capabilities": [
+        "background-audio",
+        "file-sharing"
+    ]
+}
